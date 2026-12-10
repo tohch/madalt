@@ -124,6 +124,7 @@
                 </ul>
             </li>
             <li><a href=#about>О системе</a></li>
+            <li><a href=#alt_diag>ALT Диагност</a></li>
             <li><a href=#tldr>tldr</a></li>
             <li><a href="#myoffice">МойОфис</a></li>
             <li><a href="#wine">Wine</a></li>
@@ -3399,6 +3400,60 @@
                     <div class="cmd cmd-user">~/altlinux/dist/about/about.AppImage</div>
                 </div>
             </div>
+        </section>
+        
+        <!-- Глава -->
+        <section id="alt_diag">
+            <h1>ALT Диагност</h1>
+            <p>Автор: Евгений Гринь (Незнайка)</p>
+            <p>Первый модуль: локальный сбор системной информации и поиск совпадений с начальными диагностическими правилами.
+            Требования: ALT Linux с Python 3.8 или новее. Используется только стандартная библиотека Python.</p>
+            <p>Для скачивания установите ydiskarc, см. раздел <a href="#preparation-ydiskarc">Установка ydiskarc</a></p>
+            <p>Скачайте ALT Диагност</p>
+            <!-- Команды -->
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+                <div class="code-block">
+                    <div class="cmd cmd-user">~/.local/bin/ydiskarc sync https://disk.yandex.ru/d/TJMSd3tmrQ6FtQ -o ~/altlinux/dist/ALT-Diagnost</div>
+                </div>
+            </div>
+            <p>Запуск от обычного пользователя:</p>
+            <!-- Команды -->
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+                <div class="code-block">
+                    <div class="cmd cmd-user">python3 ~/altlinux/dist/ALT-Diagnost/client/alt_diag.py</div>
+                </div>
+            </div>
+            <p>Запуск полной диагностики от администратора (без sudo). Обязательно сделать исполняемым, иначе будет отказано в доступе для root:</p>
+            <!-- Команды -->
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+                <div class="code-block">
+                    <div class="cmd cmd-user">chmod +x ~/altlinux/dist/ALT-Diagnost/client/alt_diag.py</div>
+                    <div class="cmd cmd-user">su - -c "</div>
+                    <div class="cmd cmd-serial">/home/$USER/altlinux/dist/ALT-Diagnost/client/alt_diag.py</div>
+                    <div class="cmd cmd-serial">"</div>
+                </div>
+            </div>
+            <p>Чтение журнала за последние 3 дня:</p>
+            <!-- Команды -->
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+                <div class="code-block">
+                    <div class="cmd cmd-user">python3 ~/altlinux/dist/ALT-Diagnost/client/alt_diag.py --days 3</div>
+                </div>
+            </div>
+            <p>Отчёты сохраняются в reports/ в форматах TXT и JSON.</p>
+            <p>Безопасность:</p>
+            <ul>
+                <li>модуль не меняет системные настройки;</li>
+                <li>не перезапускает службы;</li>
+                <li>не устанавливает и не удаляет пакеты;</li>
+                <li>не отправляет данные по сети;</li>
+                <li>сырой текст журналов в отчёт не записывается.</li>
+            </ul>
+            <p>Это ранний прототип. Совпадение с правилом означает необходимость проверки, а не окончательный диагноз.</p>
         </section>
 
         <!-- Глава -->
